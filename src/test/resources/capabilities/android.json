@@ -1,0 +1,8 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:app": "src/test/resources/apps/saucelabs-app.apk",
+  "appium:deviceName": "Android Emulator",
+  "appium:autoGrantPermissions": true,
+  "appium:newCommandTimeout": 300
+}

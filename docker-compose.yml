@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # Selenium Grid Hub - Orchestrates the test distribution
+  selenium-hub:
+    image: selenium/hub:4.16.1
+    container_name: selenium-hub
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 15s
+      timeout: 30s
+      retries: 5
+
+  # Appium Server - The core mobile automation engine
+  # Note: For real Android emulation in Docker, we would need a heavier image like 'budtmo/docker-android'
+  # This setup assumes 'Remote' execution or attaching to a real device via USB/TCP
+  appium-server:
+    image: appium/appium:v2.4.1
+    container_name: appium-server
+    depends_on:
+      - selenium-hub
+    environment:
+      - APPIUM_HOST=0.0.0.0
+      - APPIUM_PORT=4723
+    ports:
+      - "4723:4723"
+    volumes:
+      - ./src/test/resources/apps:/opt/apps
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - automation-network
+
+networks:
+  automation-network:
+    driver: bridge

@@ -1,0 +1,47 @@
+name: OmniMobile Automation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Start Appium Server (Mock/Install)
+      run: |
+        npm install -g appium
+        appium driver install uiautomator2
+        appium driver install xcuitest
+        appium --allow-insecure chromedriver_autodownload &
+
+    - name: Run Tests (Android)
+      # In a real CI env, you need an Emulator. 
+      # GitHub Actions macOS runners support iOS Simulators.
+      # For Android, we can use KVM on Linux or use a cloud provider (SauceLabs/BrowserStack).
+      # Here we assume a mock run or connection to a Cloud Provider if credentials were passed.
+      run: mvn test -Dplatform=Android -Dheadless=true
+
+    - name: Generate Allure Report
+      if: always()
+      run: mvn allure:report
+
+    - name: Upload Allure Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report
+        path: target/site/allure-maven-plugin
