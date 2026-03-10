@@ -1,8 +1,8 @@
 # 🚀 OmniMobile Automation Framework (Appium + Java)
 
-! `https://img.shields.io/badge/Status-Stable-brightgreen`
-! `https://img.shields.io/badge/Framework-Appium-green`
-! `https://img.shields.io/badge/Stack-Java%20%7C%20Maven-blue`
+![Status](https://img.shields.io/badge/Status-Stable-brightgreen)
+![Framework](https://img.shields.io/badge/Framework-Appium-green)
+![Stack](https://img.shields.io/badge/Stack-Java%20%7C%20Maven-blue)
 
 Este projeto é uma **plataforma de engenharia de qualidade mobile de alto desempenho**, desenhada para escalar em ambientes Enterprise e resolver problemas clássicos de automação mobile como flakiness e manutenção custosa.
 
